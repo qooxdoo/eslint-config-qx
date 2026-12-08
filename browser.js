@@ -1,35 +1,25 @@
 'use strict';
+const globals = require('globals');
 const baseConfig = require('./index.js');
+
+// The Node.js globals of the base config which a browser does not have
+const nodeOnlyGlobals = Object.fromEntries(
+	Object.keys(globals.node)
+		.filter(name => !(name in globals.browser))
+		.map(name => [name, "off"])
+);
 
 module.exports = [
 	...baseConfig,
 	{
 		languageOptions: {
 			globals: {
-				// Browser globals
-				window: "readonly",
-				document: "readonly",
-				navigator: "readonly",
-				console: "readonly",
-				location: "readonly",
-				history: "readonly",
-				localStorage: "readonly",
-				sessionStorage: "readonly",
-				XMLHttpRequest: "readonly",
-				fetch: "readonly",
+				...nodeOnlyGlobals,
+				...globals.browser,
 				// Qooxdoo globals
 				q: "readonly",
 				qx: "readonly",
-				qxWeb: "readonly",
-				// Remove Node.js globals
-				global: "off",
-				process: "off",
-				Buffer: "off",
-				__dirname: "off",
-				__filename: "off",
-				exports: "off",
-				module: "off",
-				require: "off"
+				qxWeb: "readonly"
 			}
 		},
 		rules: {
