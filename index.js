@@ -2,6 +2,7 @@
 
 const qxPlugin = require("@qooxdoo/eslint-plugin-qx");
 const jsdocPlugin = require("eslint-plugin-jsdoc");
+const globals = require("globals");
 
 module.exports = [
 	{
@@ -14,19 +15,10 @@ module.exports = [
 				}
 			},
 			globals: {
+				...globals.node,
 				q: "readonly",
 				qx: "readonly",
-				qxWeb: "readonly",
-				// Node.js globals
-				global: "readonly",
-				process: "readonly",
-				Buffer: "readonly",
-				__dirname: "readonly",
-				__filename: "readonly",
-				exports: "writable",
-				module: "writable",
-				require: "readonly",
-				console: "readonly"
+				qxWeb: "readonly"
 			}
 		},
 		plugins: {
